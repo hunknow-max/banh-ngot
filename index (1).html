@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bánh Ngọt Nhà Tớ</title>
+  <style>
+    :root{
+      --bg:#fff7f2;
+      --accent:#ff9aa2;
+      --accent-2:#ff6f91;
+      --card-bg:#ffffff;
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      color:#333;
+      line-height:1.4;
+    }
+    header {
+      background: var(--accent);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:6px 0 0;font-size:0.95rem;opacity:.95}
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width:1200px;
+      margin: 0 auto 40px;
+    }
+    .item {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .item img {
+      width: 100%;
+      height: auto;
+      border-radius: calc(var(--radius) - 4px);
+      object-fit:cover;
+      aspect-ratio: 3/2;
+    }
+    .item h3{margin:0;font-size:1.05rem}
+    .price{font-weight:600;color:#555}
+    .actions{
+      margin-top:auto;
+    }
+    .item button {
+      background: var(--accent-2);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size:0.95rem;
+    }
+    .item button:focus{outline:3px solid rgba(255,111,145,0.25)}
+    @media (max-width:420px){
+      header h1{font-size:1.2rem}
+      .menu{padding:12px;gap:12px}
+    }
+    /* small accessible helper */
+    .visually-hidden{
+      position:absolute!important;
+      height:1px;width:1px;
+      overflow:hidden;
+      clip:rect(1px,1px,1px,1px);
+      white-space:nowrap;border:0;padding:0;margin:-1px;
+    }
+  </style>
+</head>
+<body>
+
+<header role="banner">
+  <h1>Bánh Ngọt Nhà Tớ</h1>
+  <p>Bánh tươi mỗi ngày – Nước uống handmade</p>
+</header>
+
+<main>
+  <section class="menu" aria-label="Thực đơn">
+    <article class="item" aria-labelledby="item1-title">
+      <img src="https://via.placeholder.com/600x400?text=Banh+Socola" alt="Bánh Socola" />
+      <h3 id="item1-title">Bánh Socola</h3>
+      <p class="price">35.000&nbsp;₫</p>
+      <div class="actions">
+        <button type="button" data-product="Bánh Socola" aria-label="Đặt Bánh Socola">Đặt ngay</button>
+      </div>
+    </article>
+
+    <article class="item" aria-labelledby="item2-title">
+      <img src="https://via.placeholder.com/600x400?text=Banh+Pho+Mai" alt="Bánh Phô Mai" />
+      <h3 id="item2-title">Bánh Phô Mai</h3>
+      <p class="price">40.000&nbsp;₫</p>
+      <div class="actions">
+        <button type="button" data-product="Bánh Phô Mai" aria-label="Đặt Bánh Phô Mai">Đặt ngay</button>
+      </div>
+    </article>
+
+    <article class="item" aria-labelledby="item3-title">
+      <img src="https://via.placeholder.com/600x400?text=Tra+Dao" alt="Trà Đào" />
+      <h3 id="item3-title">Trà Đào</h3>
+      <p class="price">25.000&nbsp;₫</p>
+      <div class="actions">
+        <button type="button" data-product="Trà Đào" aria-label="Đặt Trà Đào">Đặt ngay</button>
+      </div>
+    </article>
+  </section>
+</main>
+
+<!-- If JS disabled, show basic contact link -->
+<noscript>
+  <p style="text-align:center;padding:12px">Để đặt hàng, bật JavaScript hoặc gọi số <a href="tel:+84901234567">+84 901 234 567</a>.</p>
+</noscript>
+
+<script>
+  (function(){
+    // Thay số Zalo/SDT của bạn ở đây (quốc gia + mã, ví dụ 84 cho VN)
+    const zaloNumber = "84901234567";
+
+    function openZaloWithText(productName){
+      const text = `Tôi muốn đặt: ${productName}`;
+      // Zalo supports links like: https://zalo.me/<phone>?text=<encoded>
+      const url = `https://zalo.me/${zaloNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    // Delegate click events from menu
+    document.addEventListener('click', function(e){
+      const btn = e.target.closest('button[data-product]');
+      if(!btn) return;
+      const product = btn.getAttribute('data-product') || 'Sản phẩm';
+      openZaloWithText(product);
+    });
+
+    // Optional: keyboard handler for Enter on focused item (enhances accessibility)
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && document.activeElement && document.activeElement.matches('button[data-product]')){
+        document.activeElement.click();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
